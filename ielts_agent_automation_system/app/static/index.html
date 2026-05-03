@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IELTS Agent 学习自动化系统</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>IELTS Agent 学习自动化系统</h1>
+      <p>诊断 → 计划 → 训练 → 评估 → 复习。别再用“今天学了很久”骗自己，系统只看闭环。</p>
+    </div>
+    <button id="refreshBtn">刷新</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 学习档案</h2>
+      <div class="grid">
+        <label>目标分数 <input id="targetBand" type="number" step="0.5" min="4" max="9" value="7"></label>
+        <label>考试日期 <input id="examDate" type="date"></label>
+        <label>每日分钟 <input id="minutesPerDay" type="number" min="20" max="480" value="90"></label>
+      </div>
+      <button id="saveProfileBtn">保存档案</button>
+    </section>
+
+    <section class="card">
+      <h2>2. 快速诊断</h2>
+      <div class="grid">
+        <label>听力正确数 /40 <input id="listeningCorrect" type="number" min="0" max="40" value="24"></label>
+        <label>阅读正确数 /40 <input id="readingCorrect" type="number" min="0" max="40" value="24"></label>
+        <label>写作自评分 <input id="writingSelf" type="number" step="0.5" min="0" max="9" value="5.5"></label>
+        <label>口语自评分 <input id="speakingSelf" type="number" step="0.5" min="0" max="9" value="5.5"></label>
+        <label>词汇自评分 <input id="vocabSelf" type="number" step="0.5" min="0" max="9" value="5.5"></label>
+        <label>语法自评分 <input id="grammarSelf" type="number" step="0.5" min="0" max="9" value="5.5"></label>
+      </div>
+      <button id="diagnosticBtn">更新诊断</button>
+    </section>
+
+    <section class="card">
+      <h2>3. 今日自动计划</h2>
+      <button id="planBtn">生成今日计划</button>
+      <p id="planSummary"></p>
+      <div id="tasks"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. 写作 / 口语评估</h2>
+      <label>题目 <textarea id="evalPrompt" rows="3" placeholder="输入 IELTS 题目..."></textarea></label>
+      <label>你的答案 <textarea id="evalContent" rows="9" placeholder="粘贴作文或口语转写文本..."></textarea></label>
+      <div class="row">
+        <button id="evalWritingBtn">评估写作</button>
+        <button id="evalSpeakingBtn">评估口语</button>
+      </div>
+      <pre id="evalResult"></pre>
+    </section>
+
+    <section class="card">
+      <h2>5. 单词 SRS</h2>
+      <div class="grid">
+        <label>单词 <input id="word" placeholder="mitigate"></label>
+        <label>释义 <input id="meaning" placeholder="make less severe"></label>
+        <label>例句 <input id="example" placeholder="Policies can mitigate risks."></label>
+      </div>
+      <button id="addVocabBtn">添加单词</button>
+      <button id="loadDueBtn">加载到期单词</button>
+      <div id="vocabDue"></div>
+    </section>
+
+    <section class="card">
+      <h2>技能画像</h2>
+      <div id="skills"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
